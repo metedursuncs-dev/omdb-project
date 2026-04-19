@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineSearch — Movie Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar: Search History -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>History</h2>
+                <button class="clear-history-btn" id="clearHistory" title="Clear history">✕</button>
+            </div>
+            <ul class="history-list" id="historyList"></ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Header / Search -->
+            <header class="header">
+                <h1 class="logo">CINE<span>SEARCH</span></h1>
+                <div class="search-container">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        class="search-input"
+                        placeholder="Search for a movie..."
+                        autocomplete="off"
+                    >
+                    <select id="yearFilter" class="year-filter">
+                        <option value="">Any Year</option>
+                    </select>
+                    <select id="typeFilter" class="type-filter">
+                        <option value="">All Types</option>
+                        <option value="movie">Movie</option>
+                        <option value="series">Series</option>
+                        <option value="episode">Episode</option>
+                    </select>
+                    <button id="searchBtn" class="search-btn">Search</button>
+                </div>
+                <button class="sidebar-toggle" id="sidebarToggle" title="Toggle history">☰</button>
+            </header>
+
+            <!-- Results Area -->
+            <section class="results" id="results">
+                <div class="welcome" id="welcome">
+                    <div class="welcome-icon">🎬</div>
+                    <h2>Discover Your Next Favorite Film</h2>
+                    <p>Type a movie name above to start exploring</p>
+                </div>
+            </section>
+
+            <!-- Movie Detail Modal -->
+            <div class="modal-overlay" id="modalOverlay">
+                <div class="modal" id="modal">
+                    <button class="modal-close" id="modalClose">✕</button>
+                    <div class="modal-content" id="modalContent"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div class="loader" id="loader">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
